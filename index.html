@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>NDI Camera Source</title>
+    <meta name="description" content="High Quality Clean Camera Source for NDI/OBS">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Video Feed -->
+        <video id="camera-feed" autoplay playsinline muted></video>
+
+        <!-- Overlays -->
+        <div id="grid-overlay" class="grid-3x3 hidden"></div>
+        <div id="tally-light" class="hidden"></div>
+        <div id="center-marker" class="hidden">+</div>
+
+        <!-- UI Controls (Hides on idle) -->
+        <div id="ui-layer">
+            <header class="top-bar">
+                <div class="status-indicators">
+                    <span id="res-indicator">1080p</span>
+                    <span id="fps-indicator">30fps</span>
+                </div>
+                <button id="settings-btn" class="icon-btn" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
+            </header>
+
+            <aside class="side-controls right">
+                <div class="zoom-container">
+                    <input type="range" id="zoom-slider" min="1" max="10" step="0.1" value="1" orient="vertical">
+                </div>
+            </aside>
+
+            <footer class="bottom-bar">
+                <button id="grid-btn" class="icon-btn" aria-label="Grid">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3h18v18H3z"></path>
+                        <path d="M3 9h18M3 15h18M9 3v18M15 3v18"></path>
+                    </svg>
+                </button>
+
+                <button id="torch-btn" class="icon-btn" aria-label="Torch">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                </button>
+
+                <button id="shutter-btn" class="shutter-btn" aria-label="Clean Feed Toggle">
+                    <div class="inner-circle"></div>
+                </button>
+
+                <button id="camera-switch-btn" class="icon-btn" aria-label="Switch Camera">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"></path>
+                        <path d="M16 5V3a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                        <circle cx="12" cy="14" r="4"></circle>
+                    </svg>
+                </button>
+            </footer>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <div class="setting-item">
+                    <label>Resolution</label>
+                    <select id="res-select">
+                        <option value="4K">4K (2160p)</option>
+                        <option value="1080p" selected>FHD (1080p)</option>
+                        <option value="720p">HD (720p)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>Show Tally</label>
+                    <input type="checkbox" id="tally-toggle" checked>
+                </div>
+                <div class="setting-item">
+                    <label>Expert: Bitrate Info</label>
+                    <div class="value-display">Auto</div>
+                </div>
+                <button id="close-settings" class="full-width-btn">Done</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
